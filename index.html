@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6558e8">
+  <title>My Dashboard</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="app">
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">M</div>
+        <span>My Dashboard</span>
+      </div>
+
+      <div class="top-actions">
+        <div class="clock">
+          <span id="clock">00:00:00</span>
+          <small id="date"></small>
+        </div>
+        <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">☀️</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="welcome">
+        <div class="welcome-content">
+          <p class="eyebrow">YOUR PERSONAL SPACE</p>
+          <h1 id="greeting">Good morning!</h1>
+          <p>Everything you need, all in one place.</p>
+
+          <div class="welcome-meta">
+            <span>✦ Stay organized</span>
+            <span>✦ Work smarter</span>
+          </div>
+        </div>
+
+        <div class="atom" id="atom" title="Click to animate" role="button" tabindex="0" aria-label="Animate atom logo">
+          <div class="orbit orbit-one"><i></i></div>
+          <div class="orbit orbit-two"><i></i></div>
+          <div class="orbit orbit-three"><i></i></div>
+          <div class="nucleus"></div>
+        </div>
+      </section>
+
+      <section class="toolbar">
+        <div class="search-wrap">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="Search shortcuts or accounts..." autocomplete="off">
+          <kbd>Ctrl K</kbd>
+        </div>
+
+        <button class="btn secondary" id="bulkOpen">＋ Bulk Add</button>
+        <button class="btn primary" id="addOpen">＋ Add Shortcut</button>
+      </section>
+
+      <section class="stats">
+        <div class="stat-card">
+          <span class="stat-icon">🔗</span>
+          <div>
+            <strong id="shortcutCount">0</strong>
+            <small>Shortcuts</small>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon">👤</span>
+          <div>
+            <strong id="accountCount">0</strong>
+            <small>Accounts</small>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon">📂</span>
+          <div>
+            <strong id="categoryCount">0</strong>
+            <small>Categories</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="shortcut-section">
+        <div class="section-heading">
+          <div>
+            <h2>Your shortcuts</h2>
+            <p>Click a shortcut to open it or choose an account.</p>
+          </div>
+        </div>
+
+        <div class="tabs" id="categoryTabs"></div>
+
+        <div class="shortcut-grid" id="shortcutGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <div>🔍</div>
+          <h3>No shortcuts found</h3>
+          <p>Try another search or add a new shortcut.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>My Dashboard</span>
+      <span>Made for your productivity ✦</span>
+    </footer>
+  </div>
+
+  <!-- ADD / EDIT SHORTCUT MODAL -->
+  <div class="modal" id="shortcutModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalTitle">Add Shortcut</h2>
+          <p>Create one shortcut with one or multiple account links.</p>
+        </div>
+        <button class="close-btn" data-close="shortcutModal" aria-label="Close">✕</button>
+      </div>
+
+      <form id="shortcutForm">
+        <input type="hidden" id="shortcutId">
+
+        <label for="shortcutName">Shortcut name</label>
+        <input id="shortcutName" required maxlength="60" placeholder="e.g. GitHub">
+
+        <div class="form-row">
+          <div>
+            <label for="shortcutIcon">Fallback emoji (optional)</label>
+            <input id="shortcutIcon" maxlength="8" placeholder="🌐" value="🌐">
+            <small class="field-hint">Website logo is fetched automatically.</small>
+          </div>
+
+          <div>
+            <label for="shortcutCategory">Category</label>
+            <select id="shortcutCategory">
+              <option>Main Access</option>
+              <option>Social</option>
+              <option>Development</option>
+              <option>AI Tools</option>
+              <option>Education</option>
+              <option>Projects</option>
+              <option>Entertainment</option>
+              <option>Miscellaneous</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="account-heading">
+          <div>
+            <h3>Account links</h3>
+            <small>Add one or more accounts for this shortcut.</small>
+          </div>
+          <button type="button" class="btn small secondary" id="addAccountRow">＋ Add Account</button>
+        </div>
+
+        <div id="accountRows"></div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn secondary" data-close="shortcutModal">Cancel</button>
+          <button type="submit" class="btn primary">Save Shortcut</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ACCOUNT SELECTOR -->
+  <div class="modal" id="accountModal">
+    <div class="modal-card compact">
+      <div class="modal-header">
+        <div>
+          <h2 id="accountModalTitle">Choose an account</h2>
+          <p>Select which account you want to open.</p>
+        </div>
+        <button class="close-btn" data-close="accountModal" aria-label="Close">✕</button>
+      </div>
+
+      <div id="accountChoices" class="account-choices"></div>
+    </div>
+  </div>
+
+  <!-- BULK ADD MODAL -->
+  <div class="modal" id="bulkModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2>Bulk Add Shortcuts</h2>
+          <p>Repeated names are grouped into one shortcut.</p>
+        </div>
+        <button class="close-btn" data-close="bulkModal" aria-label="Close">✕</button>
+      </div>
+
+      <div class="bulk-help">
+        <strong>Format:</strong>
+        <code>Name | URL | Category | Icon | Account name</code>
+        <p>One account per line. The icon field is optional. Website logos are fetched automatically.</p>
+      </div>
+
+      <textarea id="bulkInput" rows="9" placeholder="GitHub | https://github.com/personal | Development | | Personal
+GitHub | https://github.com/college | Development | | College
+Instagram | https://instagram.com/account1 | Social | | Personal
+Instagram | https://instagram.com/account2 | Social | | Business"></textarea>
+
+      <div class="modal-actions">
+        <button class="btn secondary" data-close="bulkModal">Cancel</button>
+        <button class="btn primary" id="bulkImport">Import Links</button>
+      </div>
+
+      <p id="bulkResult" class="result-message" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

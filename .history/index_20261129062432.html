@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10131c">
+    <title>My Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+    <header class="topbar">
+
+        <a class="brand" href="#">
+
+            <!-- ANIMATED ATOM LOGO -->
+            <div class="atom-logo" aria-label="My Dashboard logo">
+                <div class="atom-core"></div>
+
+                <div class="electron-orbit orbit-one">
+                    <span class="electron"></span>
+                </div>
+
+                <div class="electron-orbit orbit-two">
+                    <span class="electron"></span>
+                </div>
+
+                <div class="electron-orbit orbit-three">
+                    <span class="electron"></span>
+                </div>
+            </div>
+
+            <span>My Dashboard</span>
+
+        </a>
+
+        <div class="top-actions">
+
+            <div class="date-time">
+                <span id="clock">--:--:--</span>
+                <span id="date">Loading date...</span>
+            </div>
+
+            <button class="icon-button" id="themeToggle"
+                type="button" title="Toggle theme">☀</button>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <section class="welcome">
+
+            <div>
+                <p class="eyebrow">YOUR PERSONAL SPACE</p>
+
+                <h1 id="greeting">Good day.</h1>
+
+                <p class="welcome-copy">
+                    Everything you need, one click away.
+                </p>
+            </div>
+
+            <div class="welcome-orb">
+                <span>✦</span>
+            </div>
+
+        </section>
+
+        <section class="toolbar">
+
+            <label class="search-wrap">
+
+                <span class="search-icon">⌕</span>
+
+                <input
+                    id="searchInput"
+                    type="search"
+                    placeholder="Search websites, tools or categories..."
+                    autocomplete="off">
+
+                <kbd>CTRL K</kbd>
+
+            </label>
+
+            <button class="primary-button" id="addLinkButton"
+                type="button">
+
+                <span>＋</span> Add shortcut
+
+            </button>
+
+        </section>
+
+        <section class="quick-stats">
+
+            <div class="stat-card">
+                <span class="stat-icon">↗</span>
+
+                <div>
+                    <strong id="linkCount">0</strong>
+                    <small>Shortcuts</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">▦</span>
+
+                <div>
+                    <strong id="categoryCount">0</strong>
+                    <small>Categories</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">⌁</span>
+
+                <div>
+                    <strong>One</strong>
+                    <small>Personal hub</small>
+                </div>
+            </div>
+
+        </section>
+
+        <div class="section-heading">
+
+            <div>
+                <p class="eyebrow">YOUR COLLECTION</p>
+                <h2>Explore your links</h2>
+            </div>
+
+            <span class="results-label" id="resultsLabel">
+                All shortcuts
+            </span>
+
+        </div>
+
+        <nav class="category-tabs" id="categoryTabs">
+        </nav>
+
+        <section id="linkGrid" class="link-grid">
+        </section>
+
+        <p class="empty-state" id="emptyState" hidden>
+            No shortcuts found. Try another search or add a new link.
+        </p>
+
+        <footer class="footer">
+
+            <span>Made for your everyday workflow.</span>
+
+            <span>Your shortcuts are saved in this browser.</span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ADD / EDIT SHORTCUT WINDOW -->
+
+<dialog id="linkDialog" class="link-dialog">
+
+    <form id="linkForm" method="dialog">
+
+        <div class="dialog-heading">
+
+            <div>
+                <p class="eyebrow">PERSONALIZE YOUR SPACE</p>
+                <h2 id="dialogTitle">Add a shortcut</h2>
+            </div>
+
+            <button class="icon-button close-button"
+                type="button" id="closeDialog">×</button>
+
+        </div>
+
+        <input type="hidden" id="linkId">
+
+        <label>
+            Website name
+
+            <input id="linkName" required maxlength="40"
+                placeholder="e.g. GitHub">
+        </label>
+
+        <label>
+            Website URL
+
+            <input id="linkUrl" required type="url"
+                placeholder="https://example.com">
+        </label>
+
+        <label>
+            Category
+
+            <select id="linkCategory">
+                <option>Main Access</option>
+                <option>Social</option>
+                <option>Development</option>
+                <option>AI Tools</option>
+                <option>Education</option>
+                <option>Projects</option>
+                <option>Entertainment</option>
+                <option>Miscellaneous</option>
+            </select>
+        </label>
+
+        <label>
+            Icon (emoji)
+
+            <input id="linkIcon" maxlength="4"
+                placeholder="🌐" value="🌐">
+        </label>
+
+        <div class="dialog-actions">
+
+            <button class="secondary-button"
+                type="button" id="cancelDialog">
+                Cancel
+            </button>
+
+            <button class="primary-button"
+                type="submit" id="saveLinkButton">
+                Save shortcut
+            </button>
+
+        </div>
+
+        <p class="form-note">
+            Tip: Use the full address, including https://
+        </p>
+
+    </form>
+
+</dialog>
+
+<script src="script.js"></script>
+
+</body>
+</html>
