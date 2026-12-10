@@ -33,19 +33,13 @@ const DEFAULT_LINKS = [
   { name: "Reddit", icon: "🟠", category: "Social", accounts: [{ label: "Personal", url: "https://www.reddit.com" }] },
   { name: "LinkedIn", icon: "💼", category: "Social", accounts: [{ label: "Personal", url: "https://www.linkedin.com" }] },
   { name: "GitHub", icon: "🐙", category: "Development", accounts: [{ label: "Personal", url: "https://github.com" }] },
-  { name: "LeetCode", icon: "💻", category: "Development", accounts: [{ label: "Personal", url: "https://leetcode.com" }] },
   { name: "HackerRank", icon: "👨‍💻", category: "Development", accounts: [{ label: "Personal", url: "https://www.hackerrank.com" }] },
   { name: "CodeChef", icon: "🍳", category: "Development", accounts: [{ label: "Personal", url: "https://www.codechef.com" }] },
   { name: "ChatGPT", icon: "🤖", category: "AI Tools", accounts: [{ label: "Personal", url: "https://chatgpt.com" }] },
   { name: "Gemini", icon: "✨", category: "AI Tools", accounts: [{ label: "Personal", url: "https://gemini.google.com" }] },
   { name: "Perplexity", icon: "🔍", category: "AI Tools", accounts: [{ label: "Personal", url: "https://www.perplexity.ai" }] },
   { name: "Claude", icon: "🧠", category: "AI Tools", accounts: [{ label: "Personal", url: "https://claude.ai" }] },
-  { name: "Coursera", icon: "🎓", category: "Education", accounts: [{ label: "Personal", url: "https://www.coursera.org" }] },
-  { name: "NPTEL", icon: "📚", category: "Education", accounts: [{ label: "Student", url: "https://nptel.ac.in" }] },
   { name: "Spotify", icon: "🎵", category: "Entertainment", accounts: [{ label: "Personal", url: "https://open.spotify.com" }] },
-  { name: "MediQ", icon: "🏥", category: "Projects", accounts: [{ label: "Project", url: "https://example.com" }] },
-  { name: "CipherFlow", icon: "🔐", category: "Projects", accounts: [{ label: "Project", url: "https://cipherflow.vercel.app" }] },
-  { name: "AnnaKshetra", icon: "🍲", category: "Projects", accounts: [{ label: "Project", url: "https://example.com" }] }
 ];
 
 let links = loadLinks();
