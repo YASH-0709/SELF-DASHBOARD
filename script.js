@@ -10,8 +10,7 @@ const STORAGE_KEY = "my-dashboard-links-v2";
 const OLD_STORAGE_KEY = "my-dashboard-links-v1";
 const THEME_KEY = "my-dashboard-theme-v1";
 
-const CATEGORIES = [
-  "All",
+const BASE_CATEGORIES = [
   "Main Access",
   "Social",
   "Development",
@@ -19,8 +18,75 @@ const CATEGORIES = [
   "Education",
   "Projects",
   "Entertainment",
+  "Productivity & Notes",
+  "Cloud Storage",
+  "Communication",
+  "Design & Creativity",
+  "Finance & Banking",
+  "Shopping",
+  "News & Reading",
+  "Career & Jobs",
+  "Electronics & Hardware",
+  "Government & Services",
+  "Health & Fitness",
+  "Travel & Maps",
   "Miscellaneous"
 ];
+const CATEGORY_STORAGE_KEY = "my-dashboard-custom-categories-v1";
+
+function loadCustomCategories() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CATEGORY_STORAGE_KEY) || "[]");
+    return Array.isArray(saved)
+      ? saved.filter(name => typeof name === "string" && name.trim())
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+let customCategories = loadCustomCategories();
+let CATEGORIES = ["All", ...BASE_CATEGORIES, ...customCategories.filter(name => !BASE_CATEGORIES.includes(name))];
+
+function saveCustomCategories() {
+  localStorage.setItem(CATEGORY_STORAGE_KEY, JSON.stringify(customCategories));
+}
+
+function addCustomCategory() {
+  const rawName = prompt("Enter a name for your new category:");
+  if (rawName === null) return;
+
+  const name = rawName.trim().replace(/\\s+/g, " ");
+  if (!name) {
+    alert("Category name cannot be empty.");
+    return;
+  }
+  if (name.toLowerCase() === "all" || CATEGORIES.some(item => item.toLowerCase() === name.toLowerCase())) {
+    alert("That category already exists.");
+    return;
+  }
+  if (name.length > 32) {
+    alert("Please keep category names to 32 characters or fewer.");
+    return;
+  }
+
+  customCategories.push(name);
+  CATEGORIES = ["All", ...BASE_CATEGORIES, ...customCategories];
+  saveCustomCategories();
+  activeCategory = name;
+  renderAll();
+  refreshCategorySelect(name);
+}
+
+function refreshCategorySelect(selected = "") {
+  const select = document.getElementById("shortcutCategory");
+  if (!select) return;
+  const current = selected || select.value;
+  select.innerHTML = CATEGORIES.filter(category => category !== "All")
+    .map(category => `<option value="${escapeHTML(category)}">${escapeHTML(category)}</option>`)
+    .join("");
+  if (CATEGORIES.includes(current)) select.value = current;
+}
 
 const DEFAULT_LINKS = [
   { name: "Google", icon: "🔎", category: "Main Access", accounts: [{ label: "Google", url: "https://www.google.com" }] },
@@ -290,9 +356,11 @@ function renderTabs() {
       data-category="${escapeHTML(category)}">
       ${escapeHTML(category)}
     </button>
-  `).join("");
+  `).join("") + `
+    <button type="button" class="tab add-category-tab" id="addCategoryButton" aria-label="Add a category" title="Add your own category">＋</button>
+  `;
 
-  container.querySelectorAll(".tab").forEach(button => {
+  container.querySelectorAll(".tab[data-category]").forEach(button => {
     button.addEventListener("click", () => {
       activeCategory = button.dataset.category;
 
@@ -300,6 +368,8 @@ function renderTabs() {
       renderLinks();
     });
   });
+
+  document.getElementById("addCategoryButton").addEventListener("click", addCustomCategory);
 }
 
 /* =========================================
@@ -447,6 +517,7 @@ function renderStats() {
 }
 
 function renderAll() {
+  refreshCategorySelect();
   renderTabs();
   renderLinks();
   renderStats();
@@ -761,6 +832,19 @@ document.getElementById("bulkOpen").addEventListener("click", () => {
 function guessCategory(name, url) {
   const text = (name + " " + url).toLowerCase();
 
+  if (/notion|todoist|evernote|trello|asana|clickup/.test(text)) return "Productivity & Notes";
+  if (/dropbox|onedrive|icloud|drive\\.google/.test(text)) return "Cloud Storage";
+  if (/discord|slack|teams\\.microsoft|zoom|telegram/.test(text)) return "Communication";
+  if (/canva|figma|picsart|adobe|behance|dribbble/.test(text)) return "Design & Creativity";
+  if (/paytm|phonepe|gpay|zerodha|groww|cred/.test(text)) return "Finance & Banking";
+  if (/amazon|flipkart|myntra|meesho|ajio/.test(text)) return "Shopping";
+  if (/medium\\.com|thehindu|indianexpress|timesofindia|bbc\\.com/.test(text)) return "News & Reading";
+  if (/internshala|naukri|indeed|glassdoor|wellfound/.test(text)) return "Career & Jobs";
+  if (/arduino|raspberrypi|robocraze|robu\\.in/.test(text)) return "Electronics & Hardware";
+  if (/digilocker|uidai|passportindia|india\\.gov|mygov/.test(text)) return "Government & Services";
+  if (/practo|cult\\.fit|fitbit/.test(text)) return "Health & Fitness";
+  if (/maps\\.google|irctc|makemytrip|booking\\.com/.test(text)) return "Travel & Maps";
+
   if (/github|gitlab|leetcode|hackerrank|codechef|stackoverflow/.test(text)) {
     return "Development";
   }
@@ -797,6 +881,18 @@ function guessIcon(category) {
     "Education": "🎓",
     "Projects": "🚀",
     "Entertainment": "🎬",
+    "Productivity & Notes": "📝",
+    "Cloud Storage": "☁️",
+    "Communication": "📡",
+    "Design & Creativity": "🎨",
+    "Finance & Banking": "💳",
+    "Shopping": "🛍️",
+    "News & Reading": "📰",
+    "Career & Jobs": "💼",
+    "Electronics & Hardware": "🔌",
+    "Government & Services": "🏛️",
+    "Health & Fitness": "❤️",
+    "Travel & Maps": "🧭",
     "Miscellaneous": "🔗"
   };
 
