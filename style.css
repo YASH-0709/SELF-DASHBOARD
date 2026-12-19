@@ -356,3 +356,19 @@ textarea { resize:vertical; line-height:1.7; }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
+
+/* Add-your-own category control */
+.add-category-tab {
+  min-width: 36px;
+  padding-inline: 12px;
+  border-style: dashed;
+  border-color: var(--primary);
+  color: var(--primary);
+  font-size: 17px;
+  line-height: 1;
+}
+.add-category-tab:hover {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
